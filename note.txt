@@ -32,4 +32,33 @@ https://proceedings.mlr.press/v118/lalchand20a.html
 https://arxiv.org/pdf/math/0505603
 https://www.sciencedirect.com/science/article/pii/S0950705125002345#b28
 
+Proposal value for theta 
+Uniform (theta/u, theta*u) - strictly positive 
+GPstuff(matlab) and deepgp use this proposal. In deepgp, u is 2. 
+
+u - 1.05 to 1.2 
+\begin{itemize} 
+\item conservative
+\item acceptance rate ~40 to 60%
+\item posterior is narrow
+\end{itemize}
+
+u - 1.2 to 1.5
+\begin{itemize} 
+\item balanced
+\item acceptance rate ~25 to 40%
+\item default range
+\end{itemize}
+
+u - 1.5 to 2
+\begin{itemize} 
+\item bold
+\item acceptance rate <25%
+\item posterior is diffuse
+\end{itemize}
+
+GPstuff
+https://arxiv.org/pdf/1206.5754
+
+
 
