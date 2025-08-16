@@ -9,6 +9,8 @@ Beta - default: a and b values are 1
 deepgp
 Gamma - default: a=1.5 and b=2.6
 
+
+
 Python
 GPflow
 Gamma
@@ -17,7 +19,7 @@ NumPyro
 Log normal (0, 10)
 
 Anything else? 
-Inverse gamma? https://mc-stan.org/docs/2_26/stan-users-guide/fit-gp-section.html
+Inverse gamma(5,5) https://mc-stan.org/docs/2_26/stan-users-guide/fit-gp-section.html
 Uniform (3/max(d), 3/min(d)) where d={|x_i-x_j|: |x_i-x_j| \ne 0} https://bookdown.org/jkang37/stochastic-process-lecture-notes/lecture15.html
 
 
