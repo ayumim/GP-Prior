@@ -63,13 +63,13 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.Machine$double.eps), u=1.2) {
   n <- length(y)
   if(sep) {
-    dim <- 1
-  } else {
     dim <- ncol(x)
+  } else {
+    dim <- 1
   }
   # store results 
   # lengthscale
-  theta <- matrix(NA, nrow=N, ncol=dim)
+  theta <- matrix(NA, nrow=N, ncol=ncol(x))
   tau2 <- c()
   loglike_vec <- c()
   # should I have g? 
@@ -82,23 +82,34 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
   loglike_vec[1] <- initial_ll$loglike
   
   
-  current_ll <- loglike_vec[1] + sample_prior()
+  # current_ll <- loglike_vec[1] + sample_prior(prior, theta[1,], x, dim)
   theta_current <- theta[1,]
   # mcmc 
   for(i in 2:N) {
+    prior_dist <- sample_prior(prior, theta[i-1,], x, dim)
     for(j in 1:dim) { # theta 
-      if(prior=="uniform") {
-        dist_min <- min(dist(x[,j], method = "manhattan"))
-        dist_max <- max(dist(x[,j], method = "manhattan"))
-      }
+      # if(prior=="uniform") {
+      #   dist_min <- min(dist(x[,j], method = "manhattan"))
+      #   dist_max <- max(dist(x[,j], method = "manhattan"))
+      # }
+      current_ll <- loglike_vec[i-1] + prior_dist[j]
       # proposed value (u=1.2)
       theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
       theta_new <- theta_current
       theta_new[j] <- theta_star
       # new loglikelihood 
-      new_ll <- loglike(y, x, theta_new, dim, profile=profile)
+      new_ll <- loglike(y, x, theta_new, dim, profile=profile) + sample_prior(prior, theta_star, x, dim)
       
-      # blah blah 
+      # acceptance 
+      ratio <- new_ll - current_ll
+      if(log(runif(1))< ratio) { # accept 
+        theta[i,] <- theta_new
+        current_ll <- new_ll
+        theta_current <- theta_new
+        loglike_vec[i] <- new_ll # ??????????????
+      } else { # reject
+        theta[i,] <- theta_current
+      }
     } # end of j
   } # end of i
 
@@ -112,15 +123,17 @@ initial_value <- function(dim, x) {
     return(apply(x, 2, sd))
   }
   else {
-    return(sum(apply(x, 2, sd)))
+    return(rep(sd(x), ncol(x)))
   }
 }
 
 # prior 
-sample_prior <- function(dist, theta, dist_min=NULL, dist_max=NULL) {
+sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL) {
   if(dist=="gamma") { # deepgp
     prior <- dgamma(theta, 1.5, 2.6, log=TRUE)
   } else if(dist=="beta") {
+    # reparameterize
+    theta <- 1/(1+exp(-theta))
     prior <- dbeta(theta, 1, 1, log=TRUE)
   } else if(dist=="cauchy") {
     prior <- dhcauchy(theta, 1, log=TRUE)
@@ -131,6 +144,35 @@ sample_prior <- function(dist, theta, dist_min=NULL, dist_max=NULL) {
   } else if(dist=="uniform") {
     prior <- dunif(theta, 3*dist_min, 3*dist_max, log=TRUE) # can be negative infinity - exclude this? 
   } else if(dist=="reference") {
-    prior <- 
+    prior <- jeffreys(x, theta, dim)
   }
+  return(prior)
+}
+
+
+jeffreys <- function(x, theta, dim, g=sqrt(.Machine$double.eps)) {
+  if(dim != 1) {
+    k <- (covar.sep(x, d=(theta), g=g))
+  } else {
+    D <- distance(x)
+    k <- exp(-D/theta) + diag(g, n)
+  } 
+  ki <- solve(k)
+  dK_list <- vector("list", dim)
+  
+  for (i in seq_len(dim)) {
+    Dk <- distance(x[, i])                   # pairwise distances along dim k
+    dK_list[[i]] <- k * (Dk / (theta[i]^2))  # elementwise; diag contributes 0 since Dk_ii=0
+  }
+  ki_dK <- lapply(dK_list, function(dK) ki %*% dK)
+  # fisher info
+  I <- matrix(0, dim, dim)
+  for (i in seq_len(dim)) {
+    for (j in i:dim) {
+      Iij <- 0.5 * sum(ki_dK[[i]] * t(ki_dK[[j]]))  # tr(A B) = sum(A * t(B))
+      I[i, j] <- Iij
+      I[j, i] <- Iij
+    }
+  }
+  return(0.5*determinant(I, logarithm = T)$modulus)# log(\pi(\theta)) = 1/2 * log(det(I))
 }
