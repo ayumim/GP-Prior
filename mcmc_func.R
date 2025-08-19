@@ -60,7 +60,8 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 # }
 
 # mcmc
-theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.Machine$double.eps), u=1.2) {
+theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.Machine$double.eps), 
+                       u=1.01, proposal_sd=0.1) {
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
@@ -69,7 +70,7 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
   }
   # store results 
   # lengthscale
-  theta <- matrix(NA, nrow=N, ncol=ncol(x))
+  theta <- matrix(NA, nrow=N, ncol=dim)
   tau2 <- c()
   loglike_vec <- c()
   # should I have g? 
@@ -81,38 +82,56 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
   tau2[1] <- initial_ll$tau2
   loglike_vec[1] <- initial_ll$loglike
   
-  
-  # current_ll <- loglike_vec[1] + sample_prior(prior, theta[1,], x, dim)
+  # initial prior
+  init_prior <- sample_prior(prior, theta[1,], x, dim)
+  # current value
   theta_current <- theta[1,]
   # mcmc 
   for(i in 2:N) {
-    prior_dist <- sample_prior(prior, theta[i-1,], x, dim)
     for(j in 1:dim) { # theta 
       # if(prior=="uniform") {
       #   dist_min <- min(dist(x[,j], method = "manhattan"))
       #   dist_max <- max(dist(x[,j], method = "manhattan"))
       # }
-      current_ll <- loglike_vec[i-1] + prior_dist[j]
-      # proposed value (u=1.2)
+      if(prior=="reference") {
+        current_ll <- loglike_vec[i-1] + c(init_prior)
+      } else {
+        current_ll <- loglike_vec[i-1] + init_prior[j]
+      }
+      
+      # which one it should be 
+      # proposed value (u=1.01)
       theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
+      # another proposal 
+      # log_theta_star <- rnorm(1, mean=log(theta[i-1, j]), sd=proposal_sd)
+      # theta_star <- exp(log_theta_star)
+      
       theta_new <- theta_current
       theta_new[j] <- theta_star
       # new loglikelihood 
-      new_ll <- loglike(y, x, theta_new, dim, profile=profile) + sample_prior(prior, theta_star, x, dim)
+      ll_tau2 <- loglike(y, x, theta_new, dim, profile=profile)
+      new_ll <- ll_tau2$loglike + sample_prior(prior, theta_star, x, dim)
       
       # acceptance 
-      ratio <- new_ll - current_ll
+      # with hastings correction 
+      ratio <- new_ll - current_ll + log(theta_star) - log(theta[i-1, j])
+      # ratio <- new_ll - current_ll
       if(log(runif(1))< ratio) { # accept 
         theta[i,] <- theta_new
         current_ll <- new_ll
         theta_current <- theta_new
         loglike_vec[i] <- new_ll # ??????????????
+        tau2[i] <- ll_tau2$tau2
       } else { # reject
         theta[i,] <- theta_current
+        loglike_vec[i] <- current_ll
+        tau2[i] <- tau2[i-1]
       }
     } # end of j
+    init_prior <- sample_prior(prior, theta_current, x, dim)
+    nugget[i] <- g
   } # end of i
-
+  return(list(theta=theta, tau2=tau2, loglike=loglike_vec, g=nugget))
 }
 
 
@@ -123,7 +142,8 @@ initial_value <- function(dim, x) {
     return(apply(x, 2, sd))
   }
   else {
-    return(rep(sd(x), ncol(x)))
+    # return(rep(sd(x), ncol(x)))
+    return(sd(x))
   }
 }
 
@@ -152,6 +172,9 @@ sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL)
 
 jeffreys <- function(x, theta, dim, g=sqrt(.Machine$double.eps)) {
   if(dim != 1) {
+    if(length(theta)==1) {
+      theta <- rep(theta, ncol(x))
+    }
     k <- (covar.sep(x, d=(theta), g=g))
   } else {
     D <- distance(x)
