@@ -61,7 +61,7 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 
 # mcmc
 theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.Machine$double.eps), 
-                       u=1.01, proposal_sd=0.1) {
+                       u=1.2, proposal_sd=0.1) {
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
@@ -99,8 +99,8 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
         current_ll <- loglike_vec[i-1] + init_prior[j]
       }
       
-      # which one it should be 
-      # proposed value (u=1.01)
+      # which one should it be
+      # proposed value 
       theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
       # another proposal 
       # log_theta_star <- rnorm(1, mean=log(theta[i-1, j]), sd=proposal_sd)
@@ -110,21 +110,26 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
       theta_new[j] <- theta_star
       # new loglikelihood 
       ll_tau2 <- loglike(y, x, theta_new, dim, profile=profile)
-      new_ll <- ll_tau2$loglike + sample_prior(prior, theta_star, x, dim)
-      
+      # new prior
+      new_prior <- sample_prior(prior, theta_new, x, dim)
+      if(prior=="reference") {
+        new_ll <- ll_tau2$loglike + c(new_prior)
+      } else {
+        new_ll <- ll_tau2$loglike + new_prior[j]
+      }
       # acceptance 
-      # with hastings correction 
-      ratio <- new_ll - current_ll + log(theta_star) - log(theta[i-1, j])
+      # with hastings adjustment
+      ratio <- new_ll - current_ll - log(theta_star) + log(theta[i-1, j])
       # ratio <- new_ll - current_ll
-      if(log(runif(1))< ratio) { # accept 
+      if(log(runif(1)) < ratio) { # accept 
         theta[i,] <- theta_new
         current_ll <- new_ll
         theta_current <- theta_new
-        loglike_vec[i] <- new_ll # ??????????????
+        loglike_vec[i] <- ll_tau2$loglike # ??????????????
         tau2[i] <- ll_tau2$tau2
       } else { # reject
         theta[i,] <- theta_current
-        loglike_vec[i] <- current_ll
+        loglike_vec[i] <- ll_tau2$loglike
         tau2[i] <- tau2[i-1]
       }
     } # end of j
@@ -140,27 +145,27 @@ initial_value <- function(dim, x) {
   if(dim != 1) {
     # standard deviation
     return(apply(x, 2, sd))
-  }
-  else {
+  } else {
     # return(rep(sd(x), ncol(x)))
     return(sd(x))
+    # return(0.1)
   }
 }
 
 # prior 
 sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL) {
   if(dist=="gamma") { # deepgp
-    prior <- dgamma(theta, 1.5, 2.6, log=TRUE)
+    prior <- dgamma(theta-eps, 1.5, 2.6, log=TRUE)
   } else if(dist=="beta") {
     # reparameterize
     theta <- 1/(1+exp(-theta))
-    prior <- dbeta(theta, 1, 1, log=TRUE)
+    prior <- dbeta(theta-eps, 1, 1, log=TRUE)
   } else if(dist=="cauchy") {
-    prior <- dhcauchy(theta, 1, log=TRUE)
+    prior <- dhcauchy(theta-eps, 1, log=TRUE)
   } else if(dist=="log_normal") {
-    prior <- dlnorm(theta, 0, 10, log=TRUE)
+    prior <- dlnorm(theta-eps, 0, 10, log=TRUE)
   } else if(dist=="inv_gamma") {
-    prior <- dinvgamma(theta, 5, 5, log=TRUE)
+    prior <- dinvgamma(theta-eps, 5, 5, log=TRUE)
   } else if(dist=="uniform") {
     prior <- dunif(theta, 3*dist_min, 3*dist_max, log=TRUE) # can be negative infinity - exclude this? 
   } else if(dist=="reference") {
@@ -199,3 +204,4 @@ jeffreys <- function(x, theta, dim, g=sqrt(.Machine$double.eps)) {
   }
   return(0.5*determinant(I, logarithm = T)$modulus)# log(\pi(\theta)) = 1/2 * log(det(I))
 }
+
