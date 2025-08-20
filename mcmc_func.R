@@ -129,7 +129,7 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
         tau2[i] <- ll_tau2$tau2
       } else { # reject
         theta[i,] <- theta_current
-        loglike_vec[i] <- ll_tau2$loglike
+        loglike_vec[i] <- loglike_vec[i-1]
         tau2[i] <- tau2[i-1]
       }
     } # end of j
