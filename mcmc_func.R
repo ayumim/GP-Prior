@@ -2,6 +2,8 @@
 library(extraDistr) # for dhcauchy
 library(stats) # for dlnorm
 library(invgamma) # for dinvgamma
+library(plgp)
+
 
 loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
   n <- length(y)
@@ -60,8 +62,8 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 # }
 
 # mcmc
-theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.Machine$double.eps), 
-                       u=1.2, proposal_sd=0.1) {
+theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, random=TRUE, g=sqrt(.Machine$double.eps), 
+                       u=1.2, proposal_sd=0.1, burnin=1000) {
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
@@ -99,12 +101,15 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
         current_ll <- loglike_vec[i-1] + init_prior[j]
       }
       
-      # which one should it be
       # proposed value 
-      theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
-      # another proposal 
-      # log_theta_star <- rnorm(1, mean=log(theta[i-1, j]), sd=proposal_sd)
-      # theta_star <- exp(log_theta_star)
+      if(random) {
+        theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
+      } else {
+        # another proposal 
+        log_theta_star <- rnorm(1, mean=log(theta[i-1, j]), sd=proposal_sd)
+        theta_star <- exp(log_theta_star)
+      }
+      
       
       theta_new <- theta_current
       theta_new[j] <- theta_star
@@ -136,7 +141,12 @@ theta_mcmc <- function(y, x, N, prior="gamma", sep=TRUE, profile=TRUE, g=sqrt(.M
     init_prior <- sample_prior(prior, theta_current, x, dim)
     nugget[i] <- g
   } # end of i
-  return(list(theta=theta, tau2=tau2, loglike=loglike_vec, g=nugget))
+  # burn in 
+  theta <- theta[-c(1:burnin),]
+  tau2 <- tau2[-c(1:burnin)]
+  loglike_vec <- loglike_vec[-c(1:burnin)]
+  nugget <- nugget[-c(1:burnin)]
+  return(list(y=y, x=x, theta=theta, tau2=tau2, loglike=loglike_vec, g=nugget, dim=dim))
 }
 
 
@@ -153,7 +163,7 @@ initial_value <- function(dim, x) {
 }
 
 # prior 
-sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL) {
+sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL, eps=sqrt(.Machine$double.eps)) {
   if(dist=="gamma") { # deepgp
     prior <- dgamma(theta-eps, 1.5, 2.6, log=TRUE)
   } else if(dist=="beta") {
@@ -176,10 +186,8 @@ sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL)
 
 
 jeffreys <- function(x, theta, dim, g=sqrt(.Machine$double.eps)) {
+  n <- nrow(x)
   if(dim != 1) {
-    if(length(theta)==1) {
-      theta <- rep(theta, ncol(x))
-    }
     k <- (covar.sep(x, d=(theta), g=g))
   } else {
     D <- distance(x)
@@ -189,19 +197,73 @@ jeffreys <- function(x, theta, dim, g=sqrt(.Machine$double.eps)) {
   dK_list <- vector("list", dim)
   
   for (i in seq_len(dim)) {
-    Dk <- distance(x[, i])                   # pairwise distances along dim k
-    dK_list[[i]] <- k * (Dk / (theta[i]^2))  # elementwise; diag contributes 0 since Dk_ii=0
+    Di <- distance(x[, i])                   # pairwise distances along dim k
+    dK_list[[i]] <- k * (Di / (theta[i]^2))  # elementwise; diag contributes 0 since Dk_ii=0
   }
+  
   ki_dK <- lapply(dK_list, function(dK) ki %*% dK)
-  # fisher info
-  I <- matrix(0, dim, dim)
+  
+  # t_i = tr(K^{-1} dK_i)
+  t <- vapply(ki_dK, function(A) sum(diag(A)), numeric(1))
+  
+  # S_ij = tr(K^{-1} dK_i K^{-1} dK_j) = sum( (Ki dK_i) * t(Ki dK_j) )
+  S <- matrix(0, dim, dim)
   for (i in seq_len(dim)) {
     for (j in i:dim) {
-      Iij <- 0.5 * sum(ki_dK[[i]] * t(ki_dK[[j]]))  # tr(A B) = sum(A * t(B))
-      I[i, j] <- Iij
-      I[j, i] <- Iij
+      Sij <- sum(ki_dK[[i]] * t(ki_dK[[j]]))
+      S[i, j] <- Sij
+      S[j, i] <- Sij
     }
   }
-  return(0.5*determinant(I, logarithm = T)$modulus)# log(\pi(\theta)) = 1/2 * log(det(I))
+  
+  # Jeffreys prior pieces
+  Jeffreys_mat <- S - (tcrossprod(t) / n)
+  log_Jeffreys_theta <- 0.5 * determinant(Jeffreys_mat, logarithm = T)$modulus
+
+  return(log_Jeffreys_theta)# log(\pi(\theta)) = 1/2 * log(det(I))
 }
 
+
+prediction <- function(mcmc_sample, xx) {
+  x <- mcmc_sample$x
+  y <- mcmc_sample$y
+  dim <- mcmc_sample$dim
+  theta <- matrix(mcmc_sample$theta, ncol=dim)
+  tau2 <- mcmc_sample$tau2
+  g <- mcmc_sample$g
+  N <- nrow(theta)
+  n_test <- nrow(xx)
+  mu <- matrix(NA, nrow=n_test, ncol=N)
+  sigma <- list()
+  for(i in 1:N) {
+    pred <- kriging(y, x, xx, dim, theta[i,], tau2[i], g[i])
+    mu[,i] <- pred$mup
+    sigma[[i]] <- pred$Sigmap
+  }
+  # aggregate
+  # mu
+  mu_star <- rowMeans(mu)
+  # sigma
+  sigma_star <- Reduce("+", sigma)/N  + cov(t(mu))
+  return(list(mu_star=mu_star, sigma_star=sigma_star))
+}
+
+
+kriging <- function(y, x, xx, dim, theta, tau2, g) {
+  if(dim != 1) {
+    Kx<- (covar.sep(x, d=(theta), g=g))
+    KXx <- (covar.sep(xx, x, d=(theta), g=0))
+    KXX <- (covar.sep(xx, d=(theta), g=g)) 
+  } else {
+    D <- distance(x)
+    DXx <- distance(xx, x)
+    DXX <- distance(xx)
+    Kx <- (exp(-D/theta) + diag(g, length(y)))
+    KXx <- (exp(-DXx/theta))
+    KXX <- (exp(-DXX/theta) + diag(g, nrow(xx)))
+  } 
+  # mean function 
+  mup <- KXx %*% chol2inv(chol(Kx)) %*% y
+  Sigmap <- tau2*(KXX-crossprod(crossprod(solve(chol(Kx)),t(KXx))))
+  return(list(mup=mup, Sigmap=Sigmap))
+}
