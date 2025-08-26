@@ -1,4 +1,4 @@
-# performance evaluation funcitons 
+# performance evaluation functions 
 
 # rmse 
 rmse <- function(y, mu) {
@@ -14,7 +14,6 @@ crps <- function (y, mu, s2)
   return(mean(sigma * (-(1/sqrt(pi)) + 2 * dnorm(z) + z * (2 * pnorm(z) - 1))))
 }
 
-# coverage 
 # coverage 
 coverage <- function(y, mu, s2){
   if(is.matrix(s2)) s2 <- diag(s2)
