@@ -22,13 +22,10 @@ tic <- proc.time()[3]
 allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "invgamma")) %dopar% {
   set.seed(i)
   
-  x.all <- randomLHS(n+n.test, dim)
-  y.all <- sin(x.all)
-  test <- sample(1:nrow(x.all), n.test)
-  x.test <- matrix(x.all[test, ], ncol=dim)
-  y.test <- y.all[test]
-  x <- matrix(x.all[-test,], ncol=dim)
-  y <- y.all[-test]
+  x <- randomLHS(n, dim)
+  y <- sin(x)
+  x.test <- randomLHS(n.test, dim)
+  y.test <- sin(x.test)
   # center and standardize 
   y.mean <- mean(y)
   y.sd <- sd(y)
