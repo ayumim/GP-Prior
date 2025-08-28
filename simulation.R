@@ -36,13 +36,13 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
                         gamma.crps = NA, beta.crps = NA, cauchy.crps = NA, log.crps = NA, inv.crps = NA, ref.crps = NA,
                         gamma.coverage = NA, beta.coverage = NA, cauchy.coverage = NA, log.coverage = NA, inv.coverage = NA, ref.coverage = NA)
   # u
-  u <- 1.5 # ???????
+  # u <- 1.5 # ???????
   # number of mcmc
   # nmcmc <- 100000
   # burnin <- 10000
   
   # gamma 
-  gamma.mcmc <- theta_mcmc(y, x, u=u)
+  gamma.mcmc <- theta_mcmc(y, x)
   # prediction 
   gamma.pred <- prediction(gamma.mcmc, x.test)
   # rmse 
@@ -53,7 +53,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$gamma.coverage <- coverage(y.test, gamma.pred$mu_star, gamma.pred$sigma_star)
 
   # beta 
-  beta.mcmc <- theta_mcmc(y, x, prior="beta", u=u)
+  beta.mcmc <- theta_mcmc(y, x, prior="beta")
   # prediction
   beta.pred <- prediction(beta.mcmc, x.test)
   # rmse 
@@ -64,7 +64,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$beta.coverage <- coverage(y.test, beta.pred$mu_star, beta.pred$sigma_star)
   
   # cauchy
-  cauchy.mcmc <- theta_mcmc(y, x, prior="cauchy", u=u)
+  cauchy.mcmc <- theta_mcmc(y, x, prior="cauchy")
   # prediction 
   cauchy.pred <- prediction(cauchy.mcmc, x.test)
   
@@ -76,7 +76,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$cauchy.coverage <- coverage(y.test, cauchy.pred$mu_star, cauchy.pred$sigma_star)
   
   # log normal
-  log.mcmc <- theta_mcmc(y, x, prior="log_normal", u=u)
+  log.mcmc <- theta_mcmc(y, x, prior="log_normal")
   # prediction 
   log.pred <- prediction(log.mcmc, x.test)
   # rmse 
@@ -87,7 +87,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$log.coverage <- coverage(y.test, log.pred$mu_star, log.pred$sigma_star)
   
   # inv gamma
-  inv.mcmc <- theta_mcmc(y, x, prior="inv_gamma", u=u)
+  inv.mcmc <- theta_mcmc(y, x, prior="inv_gamma")
   # prediction
   inv.pred <- prediction(inv.mcmc, x.test)
   # rmse 
@@ -98,7 +98,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$inv.coverage <- coverage(y.test, inv.pred$mu_star, inv.pred$sigma_star)
   
   # reference 
-  ref.mcmc <- theta_mcmc(y, x, prior="reference", u=u)
+  ref.mcmc <- theta_mcmc(y, x, prior="reference")
   # prediction 
   ref.pred <- prediction(ref.mcmc, x.test)
   # rmse 
