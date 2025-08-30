@@ -63,7 +63,7 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 
 # mcmc
 theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, random=TRUE, g=sqrt(.Machine$double.eps), 
-                       u=2, proposal_sd=0.1, burnin=1000) {
+                       u=2, proposal_sd=0.1, burnin=2000) {
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
