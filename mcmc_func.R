@@ -76,8 +76,8 @@ theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, ran
   tau2 <- c()
   loglike_vec <- c()
   # should I have g? 
-  nugget <- c()
-  nugget[1] <- g
+  # nugget <- c()
+  # nugget[1] <- g
   # initial value
   theta[1,] <- initial_value(dim, x)
   initial_ll <- loglike(y, x, theta[1,], dim, profile=profile)
@@ -139,14 +139,14 @@ theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, ran
       }
     } # end of j
     init_prior <- sample_prior(prior, theta_current, x, dim)
-    nugget[i] <- g
+    # nugget[i] <- g
   } # end of i
   # burn in 
   theta <- theta[-c(1:burnin),]
   tau2 <- tau2[-c(1:burnin)]
   loglike_vec <- loglike_vec[-c(1:burnin)]
-  nugget <- nugget[-c(1:burnin)]
-  return(list(y=y, x=x, theta=theta, tau2=tau2, loglike=loglike_vec, g=nugget, dim=dim))
+  # nugget <- nugget[-c(1:burnin)]
+  return(list(y=y, x=x, theta=theta, tau2=tau2, loglike=loglike_vec, g=g, dim=dim))
 }
 
 
@@ -236,7 +236,7 @@ prediction <- function(mcmc_sample, xx) {
   mu <- matrix(NA, nrow=n_test, ncol=N)
   sigma <- list()
   for(i in 1:N) {
-    pred <- kriging(y, x, xx, dim, theta[i,], tau2[i], g[i])
+    pred <- kriging(y, x, xx, dim, theta[i,], tau2[i], g)
     mu[,i] <- pred$mup
     sigma[[i]] <- pred$Sigmap
   }
