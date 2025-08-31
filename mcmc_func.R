@@ -234,17 +234,18 @@ prediction <- function(mcmc_sample, xx) {
   N <- nrow(theta)
   n_test <- nrow(xx)
   mu <- matrix(NA, nrow=n_test, ncol=N)
-  sigma <- list()
+  sigma <- matrix(0, nrow=n_test, ncol=n_test)
   for(i in 1:N) {
     pred <- kriging(y, x, xx, dim, theta[i,], tau2[i], g)
     mu[,i] <- pred$mup
-    sigma[[i]] <- pred$Sigmap
+    sigma <- sigma + pred$Sigmap
   }
   # aggregate
   # mu
   mu_star <- rowMeans(mu)
   # sigma
-  sigma_star <- Reduce("+", sigma)/N  + cov(t(mu))
+  # sigma_star <- Reduce("+", sigma)/N  + cov(t(mu))
+  sigma_star <- sigma / N + cov(t(mu))
   return(list(mu_star=mu_star, sigma_star=sigma_star))
 }
 
