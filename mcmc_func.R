@@ -62,8 +62,14 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 # }
 
 # mcmc
-theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, random=TRUE, g=sqrt(.Machine$double.eps), 
-                       u=1.5, proposal_sd=0.1, burnin=3000) {
+theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, uni=FALSE, g=sqrt(.Machine$double.eps), 
+                       u=1.2, burnin=3000) {
+  d <- ncol(x)
+  if(d==1) {
+    proposal_sd <- 0.5
+  } else {
+    proposal_sd <- 1/sqrt(d)
+  }
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
@@ -102,7 +108,7 @@ theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, ran
       }
       
       # proposed value 
-      if(random) {
+      if(uni) {
         theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
       } else {
         # another proposal 
