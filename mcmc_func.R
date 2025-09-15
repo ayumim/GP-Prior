@@ -63,13 +63,10 @@ loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$dou
 
 # mcmc
 theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, uni=FALSE, g=sqrt(.Machine$double.eps), 
-                       u=1.2, burnin=3000) {
-  d <- ncol(x)
-  if(d==1) {
-    proposal_sd <- 0.5
-  } else {
-    proposal_sd <- 1/sqrt(d)
-  }
+                       u=1.2, proposal_sd=0.5, burnin=3000) {
+  # d <- ncol(x)
+  # proposal_sd <- 0.5/sqrt(d) # ?????
+  
   n <- length(y)
   if(sep) {
     dim <- ncol(x)
@@ -97,10 +94,6 @@ theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, uni
   # mcmc 
   for(i in 2:N) {
     for(j in 1:dim) { # theta 
-      # if(prior=="uniform") {
-      #   dist_min <- min(dist(x[,j], method = "manhattan"))
-      #   dist_max <- max(dist(x[,j], method = "manhattan"))
-      # }
       if(prior=="reference") {
         current_ll <- loglike_vec[i-1] + c(init_prior)
       } else {
