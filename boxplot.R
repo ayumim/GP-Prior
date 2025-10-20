@@ -74,7 +74,7 @@ boxplot(bore_uni$inv.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col
 boxplot(bore_uni$ref.rmse, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("topright", inset=c(0,0.05), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 
 mtext("RMSE in log scale", side = 2, line = 2.5, cex = 1.5)
@@ -128,7 +128,7 @@ boxplot(bore_uni$inv.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col
 boxplot(bore_uni$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1.2)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.5)
@@ -182,16 +182,22 @@ boxplot(bore_uni$log.coverage, at=x_positions[22], add=TRUE, axes=F, boxwex=.19,
 boxplot(bore_uni$inv.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_uni$ref.coverage, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
-axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
+axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("bottomright", inset=c(0,0.07), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 
 mtext("CR", side = 2, line = 2.5, cex = 1.5)
 
+abline(h=0.95, col="red", lty=2, lwd=2.5)
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.65,
-       x1 = par("usr")[1] - 0.27, y1 = 0.71,
-       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# arrows(x0 = par("usr")[1] - 0.27, y0 = 0.9,
+#        x1 = par("usr")[1] - 0.27, y1 = 0.945,
+#        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# 
+# arrows(x0 = par("usr")[1] - 0.27, y0 = 1,
+#        x1 = par("usr")[1] - 0.27, y1 = 0.955,
+#        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 
 
 
@@ -237,7 +243,7 @@ boxplot(bore_normal$inv.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, 
 boxplot(bore_normal$ref.rmse, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 mtext("RMSE in log scale", side = 2, line = 2.5, cex = 1.5)
 
@@ -289,7 +295,7 @@ boxplot(bore_normal$inv.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, 
 boxplot(bore_normal$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1.2)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.5)
@@ -340,16 +346,21 @@ boxplot(bore_normal$log.coverage, at=x_positions[22], add=TRUE, axes=F, boxwex=.
 boxplot(bore_normal$inv.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_normal$ref.coverage, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
-axis(2,cex.axis=1.4,cex.lab=1.4)
-axis(1,at=1:4,lab=c("Higdon 1D","Hartmann 3D", "Colville 4D", "Borehole 8D"), cex.axis=1.4,cex.lab=1.4)
+ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
+axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
+# axis(2,cex.axis=1.4,cex.lab=1.4)
+axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("bottomright", inset=c(0,0.07), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 mtext("CR", side = 2, line = 2.5, cex = 1.5)
-
+abline(h=0.95, col="red", lty=2, lwd=2.5)
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.65,
-       x1 = par("usr")[1] - 0.27, y1 = 0.72,
-       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
-
+# arrows(x0 = par("usr")[1] - 0.27, y0 = 0.9,
+#        x1 = par("usr")[1] - 0.27, y1 = 0.945,
+#        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# arrows(x0 = par("usr")[1] - 0.27, y0 = 1,
+#        x1 = par("usr")[1] - 0.27, y1 = 0.955,
+#        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# 
 
 #-----------------------------------------------------
 # by function 
