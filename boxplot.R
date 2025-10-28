@@ -22,9 +22,11 @@ hart_normal <- read.csv(file.path(src, "hart3d_normal.csv"))
 bore_uni <- read.csv(file.path(src, "Borehole_uni.csv"))
 bore_normal <- read.csv(file.path(src, "Borehole_normal.csv"))
 
+elec_normal <- read.csv(file.path(src, "Electrostatic_normal.csv"))
+elec_uni <- read.csv(file.path(src, "Electrostatic_uni_2.csv"))
 
 n <- 6  
-spacing <- 0.12
+spacing <- 0.14
 
 x_positions <- c(1 + spacing * (-3:2), 2 + spacing * (-3:2), 3 + spacing * (-3:2), 
                  4 + spacing * (-3:2))
@@ -40,39 +42,41 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.0045, 1.59),
      xlim = range(x_positions))
-boxplot(hig_uni$gamma.rmse, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hig_uni$inv.rmse, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_uni$beta.rmse, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_uni$cauchy.rmse, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_uni$log.rmse, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_uni$inv.rmse, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_uni$gamma.rmse, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_uni$log.rmse, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+
 boxplot(hig_uni$ref.rmse, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=1.44, col="gray", lty=2, lwd=2)
 
-boxplot(hart_uni$gamma.rmse, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hart_uni$inv.rmse, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_uni$beta.rmse, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_uni$cauchy.rmse, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_uni$log.rmse, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_uni$inv.rmse, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_uni$gamma.rmse, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_uni$log.rmse, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_uni$ref.rmse, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-boxplot(col_uni$gamma.rmse, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_uni$inv.rmse, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_uni$beta.rmse, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_uni$cauchy.rmse, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_uni$log.rmse, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_uni$inv.rmse, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_uni$gamma.rmse, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_uni$log.rmse, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_uni$ref.rmse, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_uni$gamma.rmse, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(bore_uni$inv.rmse, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_uni$beta.rmse, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_uni$cauchy.rmse, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_uni$log.rmse, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_uni$inv.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_uni$gamma.rmse, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_uni$log.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_uni$ref.rmse, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
+abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("topright", inset=c(0,0.05), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
@@ -80,8 +84,8 @@ axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,c
 mtext("RMSE in log scale", side = 2, line = 2.5, cex = 1.5)
 
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.025,
-       x1 = par("usr")[1] - 0.27, y1 = 0.017,
+arrows(x0 = par("usr")[1] - 0.23, y0 = 0.025,
+       x1 = par("usr")[1] - 0.23, y1 = 0.017,
        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 
 
@@ -97,45 +101,50 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.002, 0.8),
      xlim = range(x_positions))
-boxplot(hig_uni$gamma.crps, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hig_uni$inv.crps, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_uni$beta.crps, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_uni$cauchy.crps, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_uni$log.crps, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_uni$inv.crps, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_uni$gamma.crps, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_uni$log.crps, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hig_uni$ref.crps, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=1.44, col="gray", lty=2, lwd=2)
-boxplot(hart_uni$gamma.crps, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(hart_uni$inv.crps, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_uni$beta.crps, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_uni$cauchy.crps, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_uni$log.crps, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_uni$inv.crps, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_uni$gamma.crps, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_uni$log.crps, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_uni$ref.crps, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-boxplot(col_uni$gamma.crps, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_uni$inv.crps, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_uni$beta.crps, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_uni$cauchy.crps, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_uni$log.crps, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_uni$inv.crps, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_uni$gamma.crps, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_uni$log.crps, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_uni$ref.crps, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_uni$gamma.crps, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(bore_uni$inv.crps, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_uni$beta.crps, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_uni$cauchy.crps, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_uni$log.crps, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_uni$inv.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_uni$gamma.crps, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_uni$log.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_uni$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
+abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
+
+
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1.2)
+legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Invese Gamma","Beta", "Half-Cauchy", "Gamma", "Log Normal", "Jeffreys"), fill=col, cex=1.4)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.5)
 
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.0115,
-       x1 = par("usr")[1] - 0.27, y1 = 0.007,
+arrows(x0 = par("usr")[1] - 0.23, y0 = 0.0115,
+       x1 = par("usr")[1] - 0.23, y1 = 0.007,
        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 
 
@@ -151,37 +160,40 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.2, 1),
      xlim = range(x_positions))
-boxplot(hig_uni$gamma.coverage, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(hig_uni$inv.coverage, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_uni$beta.coverage, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_uni$cauchy.coverage, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_uni$log.coverage, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_uni$inv.coverage, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_uni$gamma.coverage, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_uni$log.coverage, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hig_uni$ref.coverage, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=1.44, col="gray", lty=2, lwd=2)
-boxplot(hart_uni$gamma.coverage, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hart_uni$inv.coverage, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_uni$beta.coverage, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_uni$cauchy.coverage, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_uni$log.coverage, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_uni$inv.coverage, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_uni$gamma.coverage, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_uni$log.coverage, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_uni$ref.coverage, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-boxplot(col_uni$gamma.coverage, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_uni$inv.coverage, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_uni$beta.coverage, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_uni$cauchy.coverage, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_uni$log.coverage, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_uni$inv.coverage, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_uni$gamma.coverage, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_uni$log.coverage, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_uni$ref.coverage, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_uni$gamma.coverage, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+
+boxplot(bore_uni$inv.coverage, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_uni$beta.coverage, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_uni$cauchy.coverage, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_uni$log.coverage, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_uni$inv.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_uni$gamma.coverage, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_uni$log.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_uni$ref.coverage, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
-
+abline(v = max(x_positions) + 0.146, lwd = 1)
 ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
 axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
@@ -212,44 +224,48 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.003, 1.6),
      xlim = range(x_positions))
-boxplot(hig_normal$gamma.rmse, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hig_normal$inv.rmse, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_normal$beta.rmse, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_normal$cauchy.rmse, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_normal$log.rmse, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_normal$inv.rmse, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_normal$gamma.rmse, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_normal$log.rmse, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+
 boxplot(hig_normal$ref.rmse, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
+
 abline(v=1.44, col="gray", lty=2, lwd=2)
-boxplot(hart_normal$gamma.rmse, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(hart_normal$inv.rmse, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_normal$beta.rmse, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_normal$cauchy.rmse, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_normal$log.rmse, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_normal$inv.rmse, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_normal$gamma.rmse, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_normal$log.rmse, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_normal$ref.rmse, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-boxplot(col_normal$gamma.rmse, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_normal$inv.rmse, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_normal$beta.rmse, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_normal$cauchy.rmse, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_normal$log.rmse, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_normal$inv.rmse, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_normal$gamma.rmse, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_normal$log.rmse, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_normal$ref.rmse, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
+
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_normal$gamma.rmse, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(bore_normal$inv.rmse, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_normal$beta.rmse, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_normal$cauchy.rmse, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_normal$log.rmse, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_normal$inv.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_normal$gamma.rmse, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_normal$log.rmse, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_normal$ref.rmse, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
-
+abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 mtext("RMSE in log scale", side = 2, line = 2.5, cex = 1.5)
 
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.018,
-       x1 = par("usr")[1] - 0.27, y1 = 0.011,
+arrows(x0 = par("usr")[1] - 0.23, y0 = 0.018,
+       x1 = par("usr")[1] - 0.23, y1 = 0.011,
        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 
 
@@ -264,45 +280,47 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.002, 1.1),
      xlim = range(x_positions))
-boxplot(hig_normal$gamma.crps, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hig_normal$inv.crps, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_normal$beta.crps, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_normal$cauchy.crps, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_normal$log.crps, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_normal$inv.crps, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_normal$gamma.crps, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_normal$log.crps, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hig_normal$ref.crps, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=1.44, col="gray", lty=2, lwd=2)
-boxplot(hart_normal$gamma.crps, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(hart_normal$inv.crps, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_normal$beta.crps, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_normal$cauchy.crps, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_normal$log.crps, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_normal$inv.crps, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_normal$gamma.crps, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_normal$log.crps, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_normal$ref.crps, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-boxplot(col_normal$gamma.crps, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_normal$inv.crps, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_normal$beta.crps, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_normal$cauchy.crps, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_normal$log.crps, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_normal$inv.crps, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_normal$gamma.crps, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_normal$log.crps, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_normal$ref.crps, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_normal$gamma.crps, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+boxplot(bore_normal$inv.crps, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_normal$beta.crps, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_normal$cauchy.crps, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_normal$log.crps, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_normal$inv.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_normal$gamma.crps, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_normal$log.crps, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_normal$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
-
+abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1.2)
+legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Invese Gamma","Beta", "Half-Cauchy", "Gamma", "Log Normal", "Jeffreys"), fill=col, cex=1.4)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.5)
 
 # Add downward arrow below the y-axis label
-arrows(x0 = par("usr")[1] - 0.27, y0 = 0.013,
-       x1 = par("usr")[1] - 0.27, y1 = 0.008,
+arrows(x0 = par("usr")[1] - 0.23, y0 = 0.013,
+       x1 = par("usr")[1] - 0.23, y1 = 0.008,
        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 
 
@@ -316,36 +334,39 @@ plot(x=1:4,
      ylab="",
      ylim = c(0.2, 1),
      xlim = range(x_positions))
-boxplot(hig_normal$gamma.coverage, at=x_positions[1],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hig_normal$inv.coverage, at=x_positions[1], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hig_normal$beta.coverage, at=x_positions[2], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hig_normal$cauchy.coverage, at=x_positions[3], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hig_normal$log.coverage, at=x_positions[4], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hig_normal$inv.coverage, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hig_normal$gamma.coverage, at=x_positions[4],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hig_normal$log.coverage, at=x_positions[5], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hig_normal$ref.coverage, at=x_positions[6], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
+
 abline(v=1.44, col="gray", lty=2, lwd=2)
-boxplot(hart_normal$gamma.coverage, at=x_positions[7],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(hart_normal$inv.coverage, at=x_positions[7], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(hart_normal$beta.coverage, at=x_positions[8], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(hart_normal$cauchy.coverage, at=x_positions[9], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(hart_normal$log.coverage, at=x_positions[10], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(hart_normal$inv.coverage, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(hart_normal$gamma.coverage, at=x_positions[10],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(hart_normal$log.coverage, at=x_positions[11], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(hart_normal$ref.coverage, at=x_positions[12], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
+
 abline(v=2.44, col="gray", lty=2, lwd=2)
 
-
-boxplot(col_normal$gamma.coverage, at=x_positions[13],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+boxplot(col_normal$inv.coverage, at=x_positions[13], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(col_normal$beta.coverage, at=x_positions[14], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(col_normal$cauchy.coverage, at=x_positions[15], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(col_normal$log.coverage, at=x_positions[16], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(col_normal$inv.coverage, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(col_normal$gamma.coverage, at=x_positions[16],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(col_normal$log.coverage, at=x_positions[17], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(col_normal$ref.coverage, at=x_positions[18], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
 abline(v=3.44, col="gray", lty=2, lwd=2)
-boxplot(bore_normal$gamma.coverage, at=x_positions[19],  add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
+
+
+boxplot(bore_normal$inv.coverage, at=x_positions[19], add=TRUE, axes=F, boxwex=.19, col=col[1], outline = T)
 boxplot(bore_normal$beta.coverage, at=x_positions[20], add=TRUE, axes=F, boxwex=.19, col=col[2], outline = T)
 boxplot(bore_normal$cauchy.coverage, at=x_positions[21], add=TRUE, axes=F, boxwex=.19, col=col[3], outline = T)
-boxplot(bore_normal$log.coverage, at=x_positions[22], add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
-boxplot(bore_normal$inv.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
+boxplot(bore_normal$gamma.coverage, at=x_positions[22],  add=TRUE, axes=F, boxwex=.19, col=col[4], outline = T)
+boxplot(bore_normal$log.coverage, at=x_positions[23], add=TRUE, axes=F, boxwex=.19, col=col[5], outline = T)
 boxplot(bore_normal$ref.coverage, at=x_positions[24], add=TRUE, axes=F, boxwex=.19, col=col[6], outline = T)
-
+abline(v = max(x_positions) + 0.146, lwd = 1)
 ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
 axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
 # axis(2,cex.axis=1.4,cex.lab=1.4)
@@ -361,6 +382,57 @@ abline(h=0.95, col="red", lty=2, lwd=2.5)
 #        x1 = par("usr")[1] - 0.27, y1 = 0.955,
 #        col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
 # 
+
+
+
+
+############ Electrostatic Potential ##################
+col = qualitative_hcl(6, palette = "Set 2")
+label <- c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys")
+
+# rmse 
+boxplot(elec_uni$gamma.rmse, elec_uni$beta.rmse, elec_uni$cauchy.rmse, elec_uni$log.rmse, elec_uni$inv.rmse,
+        elec_uni$ref.rmse, col = col, names=label, cex.axis=1.4, cex.lab=1.4, log="y", ylab="RMSE in log scale")
+arrows(x0 = par("usr")[1] -0.42 , y0 = 0.0155,
+       x1 = par("usr")[1]-0.42, y1 = 0.0125,
+       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+
+# crps 
+boxplot(elec_uni$gamma.crps, elec_uni$beta.crps, elec_uni$cauchy.crps, elec_uni$log.crps, elec_uni$inv.crps,
+        elec_uni$ref.crps, col = col, names=label, cex.axis=1.4, cex.lab=1.4, log="y", ylab="CRPS in log scale")
+arrows(x0 = par("usr")[1] -0.42 , y0 = 0.009,
+       x1 = par("usr")[1]-0.42, y1 = 0.0073,
+       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# coverage 
+boxplot(elec_uni$gamma.coverage, elec_uni$beta.coverage, elec_uni$cauchy.coverage, elec_uni$log.coverage, elec_uni$inv.coverage,
+        elec_uni$ref.coverage, col = col, names=label, cex.axis=1.4, cex.lab=1.4, ylab="CR", yaxt="n")
+ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
+axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
+abline(h=0.95, col="red", lty=2, lwd=2.5)
+
+# rmse 
+boxplot(elec_normal$gamma.rmse, elec_normal$beta.rmse, elec_normal$cauchy.rmse, elec_normal$log.rmse, elec_normal$inv.rmse,
+        elec_normal$ref.rmse, col = col, names=label, cex.axis=1.4, cex.lab=1.4, log="y", ylab="RMSE in log scale")
+arrows(x0 = par("usr")[1] -0.42 , y0 = 0.028,
+       x1 = par("usr")[1]-0.42, y1 = 0.019,
+       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+
+# crps 
+boxplot(elec_normal$gamma.crps, elec_normal$beta.crps, elec_normal$cauchy.crps, elec_normal$log.crps, elec_normal$inv.crps,
+        elec_normal$ref.crps, col = col, names=label, cex.axis=1.4, cex.lab=1.4, log="y", ylab="CRPS in log scale")
+arrows(x0 = par("usr")[1] -0.42 , y0 = 0.015,
+       x1 = par("usr")[1]-0.42, y1 = 0.010,
+       col = "red", lwd = 2, length = 0.1, code = 2, xpd = TRUE)
+# coverage 
+boxplot(elec_normal$gamma.coverage, elec_normal$beta.coverage, elec_normal$cauchy.coverage, elec_normal$log.coverage, elec_normal$inv.coverage,
+        elec_normal$ref.coverage, col = col, names=label, cex.axis=1.4, cex.lab=1.4, ylab="CR", yaxt="n")
+ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
+axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
+abline(h=0.95, col="red", lty=2, lwd=2.5)
+
+
+
+
 
 #-----------------------------------------------------
 # by function 
