@@ -89,10 +89,10 @@ lines(x.test, gamma.pred$mu_star, col=color[4], lty=2, lwd=5)
 lines(x.test, log.pred$mu_star, col=color[5], lty=5, lwd=5)
 lines(x.test, ref.pred$mu_star, col=color[6], lty=7, lwd=3)
 points(x, y, pch=16, cex=1.7)
-legend("topright", col=c("black","black", color),  lty=c(1, NA, 6,3,4,2,5,7), 
-       lwd = c(3, NA, rep(3, 6)),
-       legend=label, cex=1, pt.cex = 1.5,
-       pch=c(NA, 19, rep(NA, 6)))
+# legend("topright", col=c("black","black", color),  lty=c(1, NA, 6,3,4,2,5,7), 
+#        lwd = c(3, NA, rep(3, 6)),
+#        legend=label, cex=1, pt.cex = 1.5,
+#        pch=c(NA, 19, rep(NA, 6)))
 dev.off()
 
 # trace 
