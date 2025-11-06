@@ -9,7 +9,7 @@ library(doParallel)
 
 
 
-d <- 3
+d <- 1
 # size of n
 n <- d*10
 n.test <- d*100
@@ -19,7 +19,7 @@ burnin <- nmcmc*0.3
 
 N <- 100 # ? more? 
 
-cl <- makeCluster(14)
+cl <- makeCluster(18)
 registerDoParallel(cl) 
 
 tic <- proc.time()[3]
@@ -27,9 +27,9 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   set.seed(i)
   
   x <- randomLHS(n, d)
-  y <- ishigami(x)
+  y <- hig02(x)
   x.test <- randomLHS(n.test, d)
-  y.test <- ishigami(x.test)
+  y.test <- hig02(x.test)
   # center and standardize 
   y.mean <- mean(y)
   y.sd <- sd(y)
@@ -43,7 +43,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   # u <- 1.5 # ???????
   
   # gamma 
-  gamma.mcmc <- theta_mcmc(y, x, N=nmcmc, burnin=burnin)
+  gamma.mcmc <- theta_mcmc(y, x, N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction 
   gamma.pred <- prediction(gamma.mcmc, x.test)
   # rmse 
@@ -54,7 +54,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$gamma.coverage <- coverage(y.test, gamma.pred$mu_star, gamma.pred$sigma_star)
 
   # beta 
-  beta.mcmc <- theta_mcmc(y, x, prior="beta", N=nmcmc, burnin=burnin)
+  beta.mcmc <- theta_mcmc(y, x, prior="beta", N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction
   beta.pred <- prediction(beta.mcmc, x.test)
   # rmse 
@@ -65,10 +65,9 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$beta.coverage <- coverage(y.test, beta.pred$mu_star, beta.pred$sigma_star)
   
   # cauchy
-  cauchy.mcmc <- theta_mcmc(y, x, prior="cauchy", N=nmcmc, burnin=burnin)
+  cauchy.mcmc <- theta_mcmc(y, x, prior="cauchy", N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction 
   cauchy.pred <- prediction(cauchy.mcmc, x.test)
-  
   # rmse 
   results$cauchy.rmse <- rmse(y.test, cauchy.pred$mu_star)
   # crps 
@@ -77,7 +76,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$cauchy.coverage <- coverage(y.test, cauchy.pred$mu_star, cauchy.pred$sigma_star)
   
   # log normal
-  log.mcmc <- theta_mcmc(y, x, prior="log_normal", N=nmcmc, burnin=burnin)
+  log.mcmc <- theta_mcmc(y, x, prior="log_normal", N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction 
   log.pred <- prediction(log.mcmc, x.test)
   # rmse 
@@ -88,7 +87,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$log.coverage <- coverage(y.test, log.pred$mu_star, log.pred$sigma_star)
   
   # inv gamma
-  inv.mcmc <- theta_mcmc(y, x, prior="inv_gamma", N=nmcmc, burnin=burnin)
+  inv.mcmc <- theta_mcmc(y, x, prior="inv_gamma", N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction
   inv.pred <- prediction(inv.mcmc, x.test)
   # rmse 
@@ -99,7 +98,7 @@ allresults <- foreach(i=1:N, .packages=c("lhs", "plgp", "extraDistr", "stats", "
   results$inv.coverage <- coverage(y.test, inv.pred$mu_star, inv.pred$sigma_star)
   
   # reference 
-  ref.mcmc <- theta_mcmc(y, x, prior="reference", N=nmcmc, burnin=burnin)
+  ref.mcmc <- theta_mcmc(y, x, prior="reference", N=nmcmc, burnin=burnin, uni=T, u=2)
   # prediction 
   ref.pred <- prediction(ref.mcmc, x.test)
   # rmse 
@@ -126,7 +125,7 @@ results <- as.data.frame(t(sapply(allresults, function(allresults){
 # library(paletteer)
 # paletteer_d("RColorBrewer::Set2")
 label <- c("gamma", "beta", "cauchy", "log normal", "inv gamma", "ref")
-color <- c("#66C2A5FF", "#FC8D62FF", "#BEBADAFF", "#8DD3C7FF", "#FCCDE5FF", "#FFED6FFF")
+color <- c("#66C2A5FF", "#FC8D62FF", "#BEBADAFF", "#377EB8FF", "#FCCDE5FF", "#FFED6FFF")
 par(mfrow=c(1,3))
 boxplot(results$gamma.rmse, results$beta.rmse, results$cauchy.rmse, results$log.rmse, results$inv.rmse, results$ref.rmse,
         names=label, main="RMSE", log="y", col=color)
@@ -136,4 +135,4 @@ boxplot(results$gamma.crps, results$beta.crps, results$cauchy.crps, results$log.
 boxplot(results$gamma.coverage, results$beta.coverage, results$cauchy.coverage, results$log.coverage, results$inv.coverage, results$ref.coverage,
         names=label, main="Coverage", col=color)
 
-write.csv(results, "ishigami.csv", row.names = F)
+write.csv(results, "higdon_u=2.csv", row.names = F)
