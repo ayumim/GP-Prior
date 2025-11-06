@@ -92,6 +92,8 @@ arrows(x0 = par("usr")[1]-0.44, y0 = 0.023,
 dev.off()
 
 
+label <- c("Inverse-Gamma", "Beta", "Half-Cauchy", "Gamma", "Log-Normal", "Jeffreys")
+
 pdf("crps_uniform.pdf", width = 7, height = 6.5)
 par(mar = c(4.5, 4.5, 2, 1) + 0.1)
 # crps 
@@ -139,7 +141,7 @@ boxplot(bore_uni$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=width, c
 abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Invese Gamma","Beta", "Half-Cauchy", "Gamma", "Log Normal", "Jeffreys"), fill=col, cex=0.85)
+legend("topright", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=0.85)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.4)
 
@@ -203,7 +205,7 @@ axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,c
 # legend("bottomright", inset=c(0,0.07), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 mtext("PICR", side = 2, line = 2.5, cex = 1.5)
 
-abline(h=0.95, col="red", lty=2, lwd=3)
+abline(h=0.95, col="red", lty=2, lwd=3.5)
 # Add downward arrow below the y-axis label
 # arrows(x0 = par("usr")[1] - 0.27, y0 = 0.9,
 #        x1 = par("usr")[1] - 0.27, y1 = 0.945,
@@ -321,7 +323,7 @@ boxplot(bore_normal$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=width
 abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=c("Invese Gamma","Beta", "Half-Cauchy", "Gamma", "Log Normal", "Jeffreys"), fill=col, cex=0.85)
+legend("topright", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=0.85)
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.4)
 
@@ -384,7 +386,7 @@ axis(2,cex.axis=1.4,cex.lab=1.4, ticks)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
 # legend("bottomright", inset=c(0,0.07), xpd=TRUE, legend=c("Gamma", "Beta", "Cauchy", "Log Normal", "Invese Gamma", "Jeffreys"), fill=col, cex=1)
 mtext("PICR", side = 2, line = 2.5, cex = 1.4)
-abline(h=0.95, col="red", lty=2, lwd=3)
+abline(h=0.95, col="red", lty=2, lwd=3.5)
 dev.off()
 
 
@@ -392,7 +394,8 @@ dev.off()
 
 ############ Electrostatic Potential ##################
 col = qualitative_hcl(6, palette = "Set 2")
-label <- c("Invese Gamma","Beta", "Half-Cauchy", "Gamma", "Log Normal", "Jeffreys")
+label <-  c("Inverse-Gamma", "Beta", "Half-Cauchy", "Gamma", "Log-Normal", "Jeffreys")
+
 
 # rmse 
 pdf("electro_rmse_uniform.pdf", width = 9, height = 8.5)
