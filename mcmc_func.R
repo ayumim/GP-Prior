@@ -3,6 +3,7 @@ library(extraDistr) # for dhcauchy
 library(stats) # for dlnorm
 library(invgamma) # for dinvgamma
 library(plgp)
+library(truncnorm) # truncate normal
 
 
 loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
@@ -105,7 +106,8 @@ theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, uni
         theta_star <- runif(1, min=theta[i-1, j]/u, max=theta[i-1, j]*u)
       } else {
         # another proposal 
-        log_theta_star <- rnorm(1, mean=log(theta[i-1, j]), sd=proposal_sd)
+        # to prevent theta_star goes to 0, use truncate normal. minimum is 1.490116e-10?
+        log_theta_star <- truncnorm::rtruncnorm(1, a=log(g*0.01), mean=log(theta[i-1, j]), sd=proposal_sd)
         theta_star <- exp(log_theta_star)
       }
       
