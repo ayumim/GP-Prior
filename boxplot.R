@@ -141,7 +141,8 @@ boxplot(bore_uni$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=width, c
 abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=0.85)
+legend("bottomleft", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=1.2, bty = "o", 
+       bg = "white")
 
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.4)
 
@@ -323,8 +324,8 @@ boxplot(bore_normal$ref.crps, at=x_positions[24], add=TRUE, axes=F, boxwex=width
 abline(v = max(x_positions) + 0.146, lwd = 1)
 axis(2,cex.axis=1.4,cex.lab=1.4)
 axis(1,at=1:4,lab=c("Higdon","Hartmann", "Colville", "Borehole"), cex.axis=1.4,cex.lab=1.4)
-legend("topright", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=0.85)
-
+legend("bottomleft", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=1.2, bty = "o", 
+       bg = "white")
 mtext("CRPS in log scale", side = 2, line = 2.5, cex = 1.4)
 
 # Add downward arrow below the y-axis label
@@ -400,10 +401,10 @@ label <-  c("Inverse-Gamma", "Beta", "Half-Cauchy", "Gamma", "Log-Normal", "Jeff
 # rmse 
 pdf("electro_rmse_uniform.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
-boxplot(elec_uni$inv.rmse, elec_uni$beta.rmse, elec_uni$cauchy.rmse, elec_uni$gamma.rmse, elec_uni$log.rmse,
-        elec_uni$ref.rmse, col = col, names=label, cex.axis=1.25, cex.lab=1.25, log="y", ylab="RMSE in log scale")
-arrows(x0 = par("usr")[1] -0.6 , y0 = 0.019,
-       x1 = par("usr")[1]-0.6, y1 = 0.016,
+boxplot(elec_uni$inv.rmse, elec_uni$beta.rmse, elec_uni$cauchy.rmse, elec_uni$gamma.rmse, elec_uni$log.rmse, xaxt="n",
+        elec_uni$ref.rmse, col = col, names=label, cex.axis=1.6, cex.lab=1.5, log="y", ylab="RMSE in log scale")
+arrows(x0 = par("usr")[1] -0.6 , y0 = 0.017,
+       x1 = par("usr")[1]-0.6, y1 = 0.014,
        col = "red", lwd = 3, length = 0.1, code = 2, xpd = TRUE)
 dev.off()
 
@@ -411,19 +412,20 @@ dev.off()
 # crps 
 pdf("electro_crps_uniform.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
-boxplot(elec_uni$inv.crps, elec_uni$beta.crps, elec_uni$cauchy.crps, elec_uni$gamma.crps, elec_uni$log.crps,
-        elec_uni$ref.crps, col = col, names=label, cex.axis=1.25, cex.lab=1.25, log="y", ylab="CRPS in log scale")
-arrows(x0 = par("usr")[1] -0.6 , y0 = 0.0113,
-       x1 = par("usr")[1]-0.6, y1 = 0.0095,
+boxplot(elec_uni$inv.crps, elec_uni$beta.crps, elec_uni$cauchy.crps, elec_uni$gamma.crps, elec_uni$log.crps,xaxt="n",
+        elec_uni$ref.crps, col = col, names=label, cex.axis=1.6, cex.lab=1.5, log="y", ylab="CRPS in log scale")
+arrows(x0 = par("usr")[1] -0.6 , y0 = 0.010,
+       x1 = par("usr")[1]-0.6, y1 = 0.0085,
        col = "red", lwd = 3, length = 0.1, code = 2, xpd = TRUE)
+legend("topright", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=1.8)
 dev.off()
 
 
 # coverage 
 pdf("electro_picr_uniform.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
-boxplot(elec_uni$inv.coverage, elec_uni$beta.coverage, elec_uni$cauchy.coverage, elec_uni$gamma.coverage, elec_uni$log.coverage, 
-        elec_uni$ref.coverage, col = col, names=label, cex.axis=1.25, cex.lab=1.25, ylab="PICR", yaxt="n")
+boxplot(elec_uni$inv.coverage, elec_uni$beta.coverage, elec_uni$cauchy.coverage, elec_uni$gamma.coverage, elec_uni$log.coverage, xaxt="n",
+        elec_uni$ref.coverage, col = col, names=label, cex.axis=1.6, cex.lab=1.5, ylab="PICR", yaxt="n")
 ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
 axis(2,cex.axis=1.4,cex.lab=1.25, ticks)
 abline(h=0.95, col="red", lty=2, lwd=4)
@@ -433,28 +435,29 @@ dev.off()
 
 pdf("electro_rmse_normal.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
-boxplot(elec_normal$inv.rmse, elec_normal$beta.rmse, elec_normal$cauchy.rmse, elec_normal$gamma.rmse, elec_normal$log.rmse, 
-        elec_normal$ref.rmse, col = col, names=label, cex.axis=1.25, cex.lab=1.25, log="y", ylab="RMSE in log scale")
-arrows(x0 = par("usr")[1] -0.6 , y0 = 0.039,
-       x1 = par("usr")[1]-0.6, y1 = 0.029,
+boxplot(elec_normal$inv.rmse, elec_normal$beta.rmse, elec_normal$cauchy.rmse, elec_normal$gamma.rmse, elec_normal$log.rmse, xaxt="n",
+        elec_normal$ref.rmse, col = col, names=label, cex.axis=1.6, cex.lab=1.5, log="y", ylab="RMSE in log scale")
+arrows(x0 = par("usr")[1] -0.6 , y0 = 0.033,
+       x1 = par("usr")[1]-0.6, y1 = 0.025,
        col = "red", lwd = 3, length = 0.1, code = 2, xpd = TRUE)
 dev.off()
 
 # crps 
 pdf("electro_crps_normal.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
-boxplot(elec_normal$inv.crps, elec_normal$beta.crps, elec_normal$cauchy.crps, elec_normal$gamma.crps, elec_normal$log.crps,
-        elec_normal$ref.crps, col = col, names=label, cex.axis=1.25, cex.lab=1.25, log="y", ylab="CRPS in log scale")
-arrows(x0 = par("usr")[1] -0.6 , y0 = 0.0213,
-       x1 = par("usr")[1]-0.6, y1 = 0.016,
+boxplot(elec_normal$inv.crps, elec_normal$beta.crps, elec_normal$cauchy.crps, elec_normal$gamma.crps, elec_normal$log.crps,xaxt="n",
+        elec_normal$ref.crps, col = col, names=label, cex.axis=1.6, cex.lab=1.5, log="y", ylab="CRPS in log scale")
+arrows(x0 = par("usr")[1] -0.6 , y0 = 0.0175,
+       x1 = par("usr")[1]-0.6, y1 = 0.0135,
        col = "red", lwd = 3, length = 0.1, code = 2, xpd = TRUE)
+# legend("topleft", inset=c(0,0), xpd=TRUE, legend=label, fill=col, cex=1.7)
 dev.off()
 
 # coverage 
 pdf("electro_picr_normal.pdf", width = 9, height = 8.5)
 par(mar = c(4.5, 4.5, 1, 1) + 0.1)
 boxplot(elec_normal$gamma.coverage, elec_normal$beta.coverage, elec_normal$cauchy.coverage, elec_normal$log.coverage, elec_normal$inv.coverage,
-        elec_normal$ref.coverage, col = col, names=label, cex.axis=1.25, cex.lab=1.25, ylab="PICR", yaxt="n")
+        elec_normal$ref.coverage, col = col, names=label, cex.axis=1.6, cex.lab=1.5, ylab="PICR", yaxt="n", xaxt="n")
 ticks <- c(0.2, 0.4, 0.6, 0.8, 0.95, 1.0)
 axis(2,cex.axis=1.25,cex.lab=1.2, ticks)
 abline(h=0.95, col="red", lty=2, lwd=4)
