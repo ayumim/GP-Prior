@@ -2,8 +2,8 @@
 library(extraDistr) # for dhcauchy
 library(stats) # for dlnorm
 library(invgamma) # for dinvgamma
-library(plgp)
 library(truncnorm) # truncate normal
+library(plgp)
 
 
 loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
@@ -165,7 +165,7 @@ initial_value <- function(dim, x) {
 
 # prior 
 sample_prior <- function(dist, theta, x=NULL, dim, dist_min=NULL, dist_max=NULL, eps=sqrt(.Machine$double.eps)) {
-  if(dist=="gamma") { # deepgp
+  if(dist=="gamma") { 
     prior <- dgamma(theta-eps, 1.5, 2.6, log=TRUE)
   } else if(dist=="beta") {
     # reparameterize
