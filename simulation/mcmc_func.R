@@ -4,6 +4,7 @@ library(stats) # for dlnorm
 library(invgamma) # for dinvgamma
 library(truncnorm) # truncate normal
 library(plgp)
+library(coda)
 
 
 loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
@@ -268,4 +269,17 @@ kriging <- function(y, x, xx, dim, theta, tau2, g) {
   mup <- KXx %*% chol2inv(chol(Kx)) %*% y
   Sigmap <- tau2*(KXX-crossprod(crossprod(solve(chol(Kx)),t(KXx))))
   return(list(mup=mup, Sigmap=Sigmap))
+}
+
+# gelman rubin diagnostic and ess
+mcmc_diagnostic <- function(...) {
+  chains <- list(...)
+  
+  mcmc_list <- mcmc.list(
+    lapply(chains, function(x) mcmc(x$theta))
+  )
+  gelman <- gelman.diag(mcmc_list)$psrf
+  ess <- effectiveSize(mcmc_list)
+  # plot <- gelman.plot(mcmc_list)
+  return(list(gelman=gelman, ess=ess))
 }
