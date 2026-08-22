@@ -7,6 +7,43 @@ library(plgp)
 library(coda)
 
 
+
+# derivative 
+gradnlsep <- function(par, y, x, mu=FALSE) {
+  if(is.null(dim(x))) x<- matrix(x, ncol=1)
+  theta <- par[1:ncol(x)]
+  n <- length(y)
+  k <- GPpenalty::kernel(x, theta=theta, g=eps)
+  ki <- solve(k)
+  
+  if (mu) {
+    one <- rep(1, n)
+    mu_val <- c((t(one) %*% ki %*% y) / (t(one) %*% ki %*% one))
+  } else {
+    mu_val <- 0
+  }
+  # mu_val <- 0
+  kiy <- ki %*% (y-mu_val)
+  
+  dlltheta <- rep(NA, length(theta))
+  
+  # derivative 
+  # loop over theta
+  for(i in 1:length(dlltheta)) {
+    # dotK <- k * distance(x[ ,i]) / (theta[i]^2)
+    
+    dotK <- - k * distance(x[, i])
+    
+    dlltheta[i] <- (n/2) * (t(kiy) %*% dotK %*% kiy) / (t(y-mu_val) %*% kiy) - (1/2)*sum(diag(ki %*% dotK)) 
+  }
+  # return
+  return(-c(dlltheta))
+}
+
+
+
+
+
 loglike <- function(y, x, theta, dim, profile=FALSE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
   n <- length(y)
   # kernel function 
@@ -34,7 +71,7 @@ loglike <- function(y, x, theta, dim, profile=FALSE, mu=FALSE,g=sqrt(.Machine$do
     # solve for scale 
     tau2 <- c(quad)/n
   } else { # integrate out scale paramter 
-    ll <- - (1/2)*(ldetk) - n/2*(0.5*quad)
+    ll <- - (1/2)*(ldetk) - n/2*log(0.5*quad)
     # solve for scale 
     tau2 <- c(quad)/(n-2)
   }
@@ -42,29 +79,12 @@ loglike <- function(y, x, theta, dim, profile=FALSE, mu=FALSE,g=sqrt(.Machine$do
 }
 
 
-# scale_param <- function(y, x, theta, dim, mu=FALSE, g=sqrt(.Machine$double.eps)) {
-#   n <- length(y)
-#   if(dim != 1) {
-#     k <- (covar.sep(x, d=(theta), g=g))
-#   } else {
-#     D <- distance(x)
-#     k <- (exp(-D/theta)) + diag(g, n)
-#   }
-#   ki <- solve(k)  
-#     
-#   if(mu) {
-#     one <- rep(1, n)
-#     mu_val <- c(t(one) %*% ki %*% y / t(one) %*% ki %*% one)
-#     scale <- c((t(y-mu_val) %*% ki %*% (y-mu_val)) / n)
-#     return(list(scale=scale, mu=mu_val))
-#   } else {
-#     scale <- c((t(y) %*% ki %*% y) / n)
-#     return(list(scale = scale))
-#   }
-# }
+
+
+
 
 # mcmc
-theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=TRUE, uni=FALSE, g=sqrt(.Machine$double.eps), 
+theta_mcmc <- function(y, x, N=10000, prior="gamma", sep=TRUE, profile=FALSE, uni=FALSE, g=sqrt(.Machine$double.eps), 
                        u=1.2, proposal_sd=0.5, burnin=3000) {
   # d <- ncol(x)
   # proposal_sd <- 0.5/sqrt(d) # ?????
