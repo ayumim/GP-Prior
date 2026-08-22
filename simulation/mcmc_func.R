@@ -7,7 +7,7 @@ library(plgp)
 library(coda)
 
 
-loglike <- function(y, x, theta, dim, profile=TRUE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
+loglike <- function(y, x, theta, dim, profile=FALSE, mu=FALSE,g=sqrt(.Machine$double.eps)) {
   n <- length(y)
   # kernel function 
   if(dim != 1) {
